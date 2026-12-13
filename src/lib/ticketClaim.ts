@@ -68,7 +68,12 @@ function toDate(value: string | null | undefined): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-/** "sáb 4 oct · 23:30" */
+/** Año de una fecha en hora de España. */
+function yearInSpain(date: Date): string {
+  return new Intl.DateTimeFormat("es-ES", { year: "numeric", timeZone: TIME_ZONE }).format(date);
+}
+
+/** "sáb 4 oct · 23:30"; si no es el año en curso, "jue 23 sept 2027 · 16:12". */
 export function formatEventDate(value: string | null | undefined): string | null {
   const date = toDate(value);
   if (!date) return null;
@@ -76,13 +81,17 @@ export function formatEventDate(value: string | null | undefined): string | null
     weekday: "short",
     day: "numeric",
     month: "short",
+    year: "numeric",
     hour: "2-digit",
     minute: "2-digit",
     timeZone: TIME_ZONE,
   }).formatToParts(date);
   const part = (type: Intl.DateTimeFormatPartTypes) =>
     parts.find((p) => p.type === type)?.value.replace(".", "") ?? "";
-  return `${part("weekday")} ${part("day")} ${part("month")} · ${part("hour")}:${part("minute")}`;
+  const year = part("year");
+  const day = `${part("weekday")} ${part("day")} ${part("month")}`;
+  const withYear = year && year !== yearInSpain(new Date()) ? `${day} ${year}` : day;
+  return `${withYear} · ${part("hour")}:${part("minute")}`;
 }
 
 /** "00:45" */

@@ -45,12 +45,9 @@ export async function generateMetadata({ params }: PageProps<"/p/[slug]">): Prom
     ? `${club.name}. Próximo evento: ${[next.title, nextDate].filter(Boolean).join(", ")}. Apúntate con el código ${promoter.code}.`
     : `${club.name}. Apúntate a la lista con el código ${promoter.code} en ${siteConfig.name}.`;
 
-  const image = next?.imageUrl
-    ? { url: next.imageUrl, alt: next.title }
-    : club.avatarUrl
-      ? { url: club.avatarUrl, alt: club.name }
-      : ogImage;
-  const images = [image];
+  // Imagen del próximo evento o, si no tiene, la de marca. El avatar del club no:
+  // es demasiado pequeño para la vista previa grande de WhatsApp.
+  const images = [next?.imageUrl ? { url: next.imageUrl, alt: next.title } : ogImage];
   const appStoreId = process.env.APP_STORE_ID?.trim();
 
   return {

@@ -14,11 +14,20 @@ export const dynamic = "force-static";
 
 export function GET() {
   const teamId = process.env.APPLE_TEAM_ID?.trim();
-  const bundleId = process.env.IOS_BUNDLE_ID?.trim();
+  // Varios bundle IDs separados por comas (p. ej. el provisional y el definitivo
+  // mientras dure el cambio): un appID por cada uno.
+  const bundleIds = [
+    ...new Set(
+      (process.env.IOS_BUNDLE_ID ?? "")
+        .split(",")
+        .map((id) => id.trim())
+        .filter(Boolean),
+    ),
+  ];
 
   // Sin IDs no se sirve un archivo con placeholders: Apple lo cachearía y la
   // asociación fallaría igualmente. Mejor un 404 claro.
-  if (!teamId || !bundleId) {
+  if (!teamId || bundleIds.length === 0) {
     console.error("[aasa] Faltan APPLE_TEAM_ID o IOS_BUNDLE_ID: se responde 404.");
     return new Response("Not found", { status: 404 });
   }
@@ -27,7 +36,7 @@ export function GET() {
     applinks: {
       details: [
         {
-          appIDs: [`${teamId}.${bundleId}`],
+          appIDs: bundleIds.map((bundleId) => `${teamId}.${bundleId}`),
           components: [{ "/": "/p/*", comment: "Enlaces de promotor" }],
         },
       ],

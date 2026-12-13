@@ -28,7 +28,7 @@ Stack: Next.js 16 (App Router, `src/`), TypeScript, Tailwind CSS v4 (`@theme`, s
   - `/p/[slug]` (página pública de promotor, ISR 60 s, slug en minúsculas, noindex) →
     `GET {API_BASE}/api/public/promoters/<slug>`. Lógica en `src/lib/promoter.ts`.
 - Universal Links de iOS: `src/app/.well-known/apple-app-site-association/route.ts`
-  (route handler estático, `APPLE_TEAM_ID` + `IOS_BUNDLE_ID`, solo `/p/*`). No volver a
+  (route handler estático, `APPLE_TEAM_ID` + `IOS_BUNDLE_ID` —admite varios separados por comas—, solo `/p/*`). No volver a
   poner el archivo en `public/`: chocaría con la ruta. Debe servirse con 200 directo, sin
   redirecciones, en el dominio que use la app.
 - Las rutas de deep linking `/e`, `/c`, `/u` son FASE 2: no crearlas todavía.

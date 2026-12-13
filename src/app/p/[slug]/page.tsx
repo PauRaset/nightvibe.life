@@ -45,8 +45,12 @@ export async function generateMetadata({ params }: PageProps<"/p/[slug]">): Prom
     ? `${club.name}. Próximo evento: ${[next.title, nextDate].filter(Boolean).join(", ")}. Apúntate con el código ${promoter.code}.`
     : `${club.name}. Apúntate a la lista con el código ${promoter.code} en ${siteConfig.name}.`;
 
-  const imageUrl = next?.imageUrl || club.avatarUrl;
-  const images = imageUrl ? [{ url: imageUrl, alt: next?.title ?? club.name }] : [ogImage];
+  const image = next?.imageUrl
+    ? { url: next.imageUrl, alt: next.title }
+    : club.avatarUrl
+      ? { url: club.avatarUrl, alt: club.name }
+      : ogImage;
+  const images = [image];
   const appStoreId = process.env.APP_STORE_ID?.trim();
 
   return {

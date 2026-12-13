@@ -25,6 +25,12 @@ Stack: Next.js 16 (App Router, `src/`), TypeScript, Tailwind CSS v4 (`@theme`, s
 - `/t/[token]` lleva noindex y `referrer: no-referrer` (el token va en la URL). El QR se
   genera en el servidor con `qrcode` (SVG, negro sobre blanco): la página no necesita
   JavaScript para enseñarlo.
+  - `/p/[slug]` (página pública de promotor, ISR 60 s, slug en minúsculas, noindex) →
+    `GET {API_BASE}/api/public/promoters/<slug>`. Lógica en `src/lib/promoter.ts`.
+- Universal Links de iOS: `src/app/.well-known/apple-app-site-association/route.ts`
+  (route handler estático, `APPLE_TEAM_ID` + `IOS_BUNDLE_ID`, solo `/p/*`). No volver a
+  poner el archivo en `public/`: chocaría con la ruta. Debe servirse con 200 directo, sin
+  redirecciones, en el dominio que use la app.
 - Las rutas de deep linking `/e`, `/c`, `/u` son FASE 2: no crearlas todavía.
 - Sin cookies no esenciales ni analytics → sin banner de cookies. Si se añaden, primero
   banner de consentimiento y actualizar `/cookies`.
@@ -126,7 +132,9 @@ Fuente única de los hex: `src/styles/tokens.css`. **No inventes hex nuevos.**
   `legal.privacyEmail`. Nada hardcodeado fuera de ahí. Los placeholders tienen la forma
   `[TODO: ...]`.
 - Env vars (solo servidor, nunca `NEXT_PUBLIC_`): `SENDGRID_API_KEY`, `CONTACT_TO_EMAIL`,
-  `CONTACT_FROM_EMAIL`, `API_BASE` (URL del backend, p. ej. `https://api.nightvibe.life`).
+  `CONTACT_FROM_EMAIL`, `API_BASE` (URL del backend, p. ej. `https://api.nightvibe.life`),
+  `APP_STORE_ID`, `APPLE_TEAM_ID`, `IOS_BUNDLE_ID`. Única excepción pública:
+  `NEXT_PUBLIC_APP_STORE_URL` (botón "Descargar" de `/p/[slug]`; se fija en el build).
   Ver `.env.example`.
 - Páginas legales: mientras `siteConfig.legalPagesReady` sea false llevan noindex, no
   salen en el sitemap ni en el footer. Llevan el comentario "REVISAR POR ASESOR LEGAL ANTES DE PUBLICAR"

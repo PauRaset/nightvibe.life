@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { accountDeletionLink, isPlaceholder, legalLinks, navLinks, siteConfig } from "@/config/site";
+import { isPlaceholder, legalLinks, navLinks, publicLegalLinks, siteConfig } from "@/config/site";
 import { Container } from "./Container";
 
 const socialLabels: Record<keyof typeof siteConfig.social, string> = {
@@ -12,6 +12,7 @@ export function Footer() {
   const socials = (Object.keys(siteConfig.social) as (keyof typeof siteConfig.social)[]).filter(
     (key) => siteConfig.social[key],
   );
+  const visibleLegalLinks = siteConfig.legalPagesReady ? [...legalLinks, ...publicLegalLinks] : publicLegalLinks;
 
   return (
     // "El nombre primero": la marca abre el footer a todo el ancho.
@@ -76,19 +77,13 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              {siteConfig.legalPagesReady &&
-                legalLinks.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="inline-block py-2.5 text-nv-muted transition-colors hover:text-white">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              <li>
-                <Link href={accountDeletionLink.href} className="inline-block py-2.5 text-nv-muted transition-colors hover:text-white">
-                  {accountDeletionLink.label}
-                </Link>
-              </li>
+              {visibleLegalLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="inline-block py-2.5 text-nv-muted transition-colors hover:text-white">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

@@ -2,67 +2,100 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalLayout, type LegalSection } from "@/components/legal/LegalLayout";
-import { CONTACT_EMAIL, accountDeletionLink, siteConfig } from "@/config/site";
+import { CONTACT_EMAIL, accountDeletionLink, privacyLink, siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
+// App Store y Google Play enlazan a esta página: no depende de legalPagesReady
+// (siempre indexable, en el footer y en el sitemap).
 export const metadata: Metadata = pageMetadata({
   title: "Política de privacidad",
-  description: `Cómo trata ${siteConfig.name} los datos personales en la web nightvibe.life.`,
-  path: "/privacidad",
-  noindex: !siteConfig.legalPagesReady,
+  description: `Cómo trata ${siteConfig.name} tus datos personales en la app, en la web y en el portal para locales.`,
+  path: privacyLink.href,
 });
 
 const { legal } = siteConfig;
-const mail = (
-  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-);
+const mail = <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>;
+const deletion = <Link href={accountDeletionLink.href}>Eliminar tu cuenta</Link>;
 
-// Basada en lo que hace de verdad el código (revisado en octubre de 2026):
+// La parte de la web se basa en lo que hace el código (octubre de 2026):
 // - el formulario de /locales envía nombre, local, ciudad, email, teléfono y
 //   mensaje por email con SendGrid; no se guarda en ninguna base de datos;
 // - la web no usa cookies, analítica ni recursos de terceros.
 const sections: LegalSection[] = [
   {
     id: "responsable",
-    title: "Responsable",
+    title: "Quién es el responsable",
     content: (
       <p>
-        El responsable del tratamiento de tus datos es <strong>{legal.holder}</strong>, titular de
-        esta web. Puedes escribir para cualquier cuestión sobre privacidad a {mail}.
+        El responsable del tratamiento de tus datos es <strong>{legal.holder}</strong>, persona
+        física y titular de {siteConfig.name}. Puedes escribir para cualquier cuestión de privacidad
+        a {mail}.
       </p>
     ),
   },
   {
     id: "ambito",
-    title: "Ámbito",
+    title: "A qué se aplica",
     content: (
       <p>
-        Esta política cubre la web nightvibe.life: la navegación por sus páginas y el formulario de
-        contacto para locales. La app de {siteConfig.name} tendrá su propia política de privacidad
-        cuando se publique.
+        A la app {siteConfig.name} para iPhone y Android, a la web nightvibe.life y al portal para
+        locales clubs.nightvibe.life.
       </p>
     ),
   },
   {
     id: "datos",
-    title: "Qué datos recogemos",
+    title: "Qué datos tratamos",
     content: (
       <>
-        <p>
-          <strong>Al navegar por la web</strong> no te pedimos ningún dato ni usamos cookies ni
-          herramientas de analítica. El servidor que aloja la web registra datos técnicos de cada
-          conexión (como la dirección IP y el navegador) para poder servirla y mantenerla segura.
-        </p>
-        <p>
-          <strong>Si envías el formulario de contacto para locales</strong>, recogemos los datos que
-          escribes en él:
-        </p>
+        <h3>En la app</h3>
         <ul>
-          <li>tu nombre;</li>
-          <li>el nombre del local;</li>
-          <li>la ciudad;</li>
-          <li>tu email;</li>
-          <li>tu teléfono;</li>
+          <li>
+            <strong>Cuenta</strong>: número de teléfono, fecha de nacimiento, nombre, nombre de
+            usuario, foto de perfil, biografía, usuario de Instagram (si lo añades) y tus ajustes de
+            privacidad y notificaciones.
+          </li>
+          <li>
+            <strong>Actividad</strong>: eventos a los que marcas que vas, seguidores y seguidos,
+            solicitudes y bloqueos, fotos que subes a eventos y tus reacciones, progreso en
+            promociones de los clubs e inscripción en listas.
+          </li>
+          <li>
+            <strong>Compras</strong>: correo electrónico, pedidos y entradas (evento, tipo de
+            entrada, importe y fecha), la declaración de edad del evento y la IP desde la que
+            compras. Los datos de la tarjeta los introduces directamente en Stripe:{" "}
+            {siteConfig.name} no los recibe.
+          </li>
+          <li>
+            <strong>Ubicación</strong>: solo si das permiso, para mostrarte eventos cercanos y tu
+            ciudad. No la guardamos en tu perfil.
+          </li>
+          <li>
+            <strong>Dispositivo y uso técnico</strong>: identificador para notificaciones push,
+            dirección IP y datos técnicos necesarios para que la app funcione. No usamos herramientas
+            de analítica ni de publicidad.
+          </li>
+          <li>
+            <strong>Denuncias y comunicaciones</strong>: las denuncias que envías o recibes y los
+            correos que nos escribes.
+          </li>
+        </ul>
+
+        <h3>En el portal para locales</h3>
+        <p>
+          Datos de contacto y de acceso de las personas que gestionan un local y de su personal.
+        </p>
+
+        <h3>En la web</h3>
+        <p>
+          Al navegar por la web no te pedimos ningún dato ni usamos cookies ni herramientas de
+          analítica. El servidor que la aloja registra datos técnicos de cada conexión (como la
+          dirección IP y el navegador) para poder servirla y mantenerla segura.
+        </p>
+        <p>Si envías el formulario de contacto para locales, recogemos lo que escribes en él:</p>
+        <ul>
+          <li>tu nombre, tu email y tu teléfono;</li>
+          <li>el nombre del local y la ciudad;</li>
           <li>el mensaje que nos escribes;</li>
           <li>y la constancia de que has aceptado esta política, con la fecha y la hora del envío.</li>
         </ul>
@@ -75,23 +108,141 @@ const sections: LegalSection[] = [
   },
   {
     id: "finalidad",
-    title: "Para qué los usamos",
+    title: "Para qué los usamos y con qué base legal",
     content: (
-      <p>
-        Usamos los datos del formulario para responder a tu solicitud de información sobre{" "}
-        {siteConfig.name} y, si lo deseas, concertar una reunión contigo. No los usamos para
-        publicidad ni los cedemos a terceros con fines comerciales.
-      </p>
+      <ul>
+        <li>
+          <strong>Prestar el servicio</strong> (tu cuenta, el feed, el mapa, «Quién va», las fotos y
+          las promociones): ejecución del contrato que aceptas al registrarte.
+        </li>
+        <li>
+          <strong>Vender y gestionar entradas</strong>, enviártelas por correo con su QR, permitir el
+          acceso en la puerta y gestionar reembolsos: ejecución del contrato.
+        </li>
+        <li>
+          <strong>Cumplir obligaciones contables y fiscales</strong>: obligación legal.
+        </li>
+        <li>
+          <strong>Seguridad</strong>, prevención de fraude, moderación de contenido y control de la
+          edad mínima: interés legítimo en mantener una plataforma segura.
+        </li>
+        <li>
+          <strong>Ubicación, notificaciones, cámara y fotos</strong>: tu consentimiento, que das con
+          los permisos del móvil y puedes retirar en cualquier momento desde los ajustes del
+          dispositivo.
+        </li>
+        <li>
+          <strong>Responder al formulario de contacto para locales</strong> y, si lo deseas,
+          concertar una reunión contigo: tu consentimiento, que das al marcar la casilla antes de
+          enviarlo. Puedes retirarlo en cualquier momento escribiendo a {mail}, sin que ello afecte a
+          lo tratado antes de retirarlo.
+        </li>
+      </ul>
     ),
   },
   {
-    id: "base-legal",
-    title: "Base legal",
+    id: "moderacion",
+    title: "Moderación automática de fotos",
+    content: (
+      <>
+        <p>
+          Las fotos que se suben a un evento las analiza automáticamente un sistema de inteligencia
+          artificial (proveedor: Anthropic) para comprobar que cumplen las normas y, en las misiones,
+          que corresponden a lo que pide el club.
+        </p>
+        <p>
+          El sistema puede aprobar o rechazar una foto sin intervención humana; los casos dudosos los
+          revisa el club. Solo se le envían la imagen reducida y las instrucciones de la misión, sin
+          tu nombre, teléfono ni identificador.
+        </p>
+        <p>
+          Si no estás de acuerdo con una decisión, escríbenos a {mail} y la revisará una persona.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "destinatarios",
+    title: "Quién puede ver tus datos",
+    content: (
+      <>
+        <h3>Otros usuarios</h3>
+        <p>
+          Ven tu nombre, tu usuario y tu foto. Si tu perfil es público, también tus planes y tus
+          fotos, según tus ajustes de privacidad. Si es privado, solo los ven tus seguidores
+          aprobados.
+        </p>
+        <p>
+          Las fotos aprobadas de un evento son públicas: pueden verlas otras personas, aunque no
+          asistan al evento y aunque tu perfil sea privado.
+        </p>
+
+        <h3>Los clubs</h3>
+        <p>
+          Cuando compras una entrada o te apuntas a una lista de un club, el club recibe los datos
+          necesarios para gestionar tu entrada y tu acceso (como el nombre del titular). También
+          revisa las fotos de sus eventos. Los cobros se hacen en nombre del club a través de Stripe
+          Connect.
+        </p>
+
+        <h3>Proveedores que trabajan para nosotros</h3>
+        <p>
+          Son encargados del tratamiento y solo reciben los datos necesarios para su función:
+        </p>
+        <ul>
+          <li>
+            <strong>Google Firebase</strong>: inicio de sesión por SMS, base de datos de perfiles (en
+            la UE) y notificaciones push. UE y EE. UU.
+          </li>
+          <li>
+            <strong>Apple</strong>: notificaciones en iPhone. EE. UU.
+          </li>
+          <li>
+            <strong>MongoDB Atlas</strong>, sobre AWS: base de datos principal. París, UE.
+          </li>
+          <li>
+            <strong>Hetzner</strong>: servidor y copias de seguridad. Alemania, UE.
+          </li>
+          <li>
+            <strong>Stripe</strong>: pagos, reembolsos y cobros de los clubs. Irlanda y EE. UU.
+          </li>
+          <li>
+            <strong>Twilio SendGrid</strong>: envío de correos y entradas, y de los mensajes del
+            formulario de la web. EE. UU.
+          </li>
+          <li>
+            <strong>Anthropic</strong>: moderación de fotos. EE. UU.
+          </li>
+          <li>
+            <strong>Google Maps</strong>: mapa de la app. Global.
+          </li>
+          <li>
+            <strong>Apple (iPhone) o Google (Android)</strong>: geocodificación del sistema, para
+            saber tu ciudad a partir de la ubicación, solo si das permiso. Global.
+          </li>
+          <li>
+            <strong>Google Fonts</strong>: la app descarga las tipografías y Google recibe tu
+            dirección IP. Global.
+          </li>
+          <li>
+            <strong>Vercel</strong>: alojamiento de la web y del portal. EE. UU. y global.
+          </li>
+          <li>
+            <strong>Microsoft</strong>: correo de {CONTACT_EMAIL}. UE y EE. UU.
+          </li>
+        </ul>
+        <p>No vendemos tus datos ni los cedemos con fines publicitarios.</p>
+      </>
+    ),
+  },
+  {
+    id: "transferencias",
+    title: "Transferencias fuera de la UE",
     content: (
       <p>
-        Tratamos los datos del formulario porque nos das tu consentimiento al marcar la casilla de
-        aceptación antes de enviarlo. Puedes retirarlo en cualquier momento escribiendo a {mail},
-        sin que ello afecte a lo tratado antes de retirarlo.
+        Algunos proveedores tratan datos en Estados Unidos. Lo hacen al amparo del Marco de
+        Privacidad de Datos UE-EE. UU. o de las cláusulas contractuales tipo aprobadas por la
+        Comisión Europea.
       </p>
     ),
   },
@@ -99,33 +250,43 @@ const sections: LegalSection[] = [
     id: "conservacion",
     title: "Cuánto tiempo los conservamos",
     content: (
-      <p>
-        Conservamos tus datos el tiempo necesario para atender tu solicitud. Si después no se inicia
-        ninguna relación con tu local, los suprimimos como máximo a los 12 meses del envío.
-      </p>
+      <ul>
+        <li>
+          <strong>Tu cuenta y tu contenido</strong>: mientras tengas la cuenta. Al eliminarla se
+          borran de inmediato (consulta {deletion}).
+        </li>
+        <li>
+          <strong>Pedidos</strong>: se seudonimizan al eliminar la cuenta y se conservan durante los
+          plazos que exige la normativa contable y fiscal (hasta 6 años).
+        </li>
+        <li>
+          <strong>Copias de seguridad</strong>: se renuevan automáticamente; los datos eliminados
+          desaparecen de ellas en un máximo de 30 días.
+        </li>
+        <li>
+          <strong>Registros técnicos del servidor</strong>: un máximo de 30 días.
+        </li>
+        <li>
+          <strong>Formulario de contacto para locales</strong>: el tiempo necesario para atender tu
+          solicitud. Si después no se inicia ninguna relación con tu local, suprimimos los datos como
+          máximo a los 12 meses del envío.
+        </li>
+      </ul>
     ),
   },
   {
-    id: "proveedores",
-    title: "Proveedores y transferencias internacionales",
+    id: "edad",
+    title: "Edad mínima",
     content: (
       <>
         <p>
-          Para que la web funcione, dos proveedores tratan datos por cuenta del responsable, sin
-          poder usarlos para fines propios:
+          Para usar {siteConfig.name} debes tener 16 años o más: al registrarte tienes que indicar tu
+          fecha de nacimiento. Si sabemos que una cuenta pertenece a un menor de 16 años, la
+          eliminaremos.
         </p>
-        <ul>
-          <li>
-            <strong>Vercel</strong>: alojamiento de la web.
-          </li>
-          <li>
-            <strong>Twilio SendGrid</strong>: envío del email con los datos del formulario.
-          </li>
-        </ul>
         <p>
-          Ambos tienen su sede en Estados Unidos. Las transferencias internacionales de datos se
-          amparan en las garantías que ofrecen estos proveedores: el Marco de Privacidad de Datos
-          UE-EE. UU. o las cláusulas contractuales tipo aprobadas por la Comisión Europea.
+          Cada evento tiene además su propia edad mínima (16, 18 o 21 años), que el club comprueba en
+          la puerta.
         </p>
       </>
     ),
@@ -136,33 +297,52 @@ const sections: LegalSection[] = [
     content: (
       <>
         <p>
-          Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión,
-          oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento,
-          escribiendo a {mail}.
+          Puedes acceder a tus datos, rectificarlos, eliminarlos, oponerte a su tratamiento,
+          limitarlo, pedir su portabilidad y retirar tu consentimiento, escribiendo a {mail}.
         </p>
         <p>
-          Si tienes cuenta en la app, consulta{" "}
-          <Link href={accountDeletionLink.href}>cómo eliminar tu cuenta</Link> y qué pasa con tus
-          datos.
+          Puedes eliminar tu cuenta desde la app (Perfil → Ajustes → Eliminar cuenta) o como se
+          explica en {deletion}.
         </p>
         <p>
-          Si consideras que no hemos tratado bien tus datos, puedes reclamar ante la Agencia
-          Española de Protección de Datos en{" "}
+          Si crees que no hemos atendido bien tu solicitud, puedes reclamar ante la Agencia Española
+          de Protección de Datos (
           <a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">
             www.aepd.es
           </a>
-          .
+          ).
         </p>
       </>
     ),
   },
   {
-    id: "decisiones",
-    title: "Decisiones automatizadas",
-    content: <p>No tomamos decisiones automatizadas ni elaboramos perfiles con tus datos.</p>,
+    id: "seguridad",
+    title: "Seguridad",
+    content: (
+      <p>
+        Toda la comunicación entre la app y nuestros servidores va cifrada (HTTPS). El acceso a los
+        datos está limitado a lo necesario para prestar el servicio.
+      </p>
+    ),
+  },
+  {
+    id: "cambios",
+    title: "Cambios",
+    content: (
+      <p>
+        Si cambiamos esta política, actualizaremos la fecha y, si el cambio es importante, te
+        avisaremos en la app.
+      </p>
+    ),
   },
 ];
 
 export default function PrivacidadPage() {
-  return <LegalLayout title="Política de privacidad" sections={sections} />;
+  return (
+    <LegalLayout
+      title={`Política de privacidad de ${siteConfig.name}`}
+      lastUpdated="diciembre de 2026"
+      sections={sections}
+    />
+  );
 }

@@ -68,6 +68,10 @@ export const legalLinks = [
   { href: "/cookies", label: "Cookies" },
 ] as const;
 
+// Página exigida por Google Play: siempre enlazada desde el footer y en el
+// sitemap, aunque legalPagesReady sea false.
+export const accountDeletionLink = { href: "/eliminar-cuenta", label: "Eliminar cuenta" } as const;
+
 /** true si el valor sigue siendo un placeholder "[TODO: ...]". */
 export function isPlaceholder(value: string): boolean {
   return value.trim() === "" || value.startsWith("[TODO");

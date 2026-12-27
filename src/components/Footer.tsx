@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { isPlaceholder, legalLinks, navLinks, siteConfig } from "@/config/site";
+import { accountDeletionLink, isPlaceholder, legalLinks, navLinks, siteConfig } from "@/config/site";
 import { Container } from "./Container";
 
 const socialLabels: Record<keyof typeof siteConfig.social, string> = {
@@ -84,6 +84,11 @@ export function Footer() {
                     </Link>
                   </li>
                 ))}
+              <li>
+                <Link href={accountDeletionLink.href} className="inline-block py-2.5 text-nv-muted transition-colors hover:text-white">
+                  {accountDeletionLink.label}
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

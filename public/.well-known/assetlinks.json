@@ -3,8 +3,11 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "ANDROID_PACKAGE_NAME",
-      "sha256_cert_fingerprints": ["SHA256_CERT_FINGERPRINT"]
+      "package_name": "life.nightvibe.app",
+      "sha256_cert_fingerprints": [
+        "8C:55:20:6F:B4:91:46:57:50:A9:B9:82:1F:59:74:A7:B9:44:05:ED:7B:29:C1:27:D9:6F:55:C8:06:19:D0:08",
+        "D5:CC:C0:83:26:7D:00:70:71:74:BF:CB:F7:8F:7A:D3:69:44:CC:00:78:77:40:46:E5:33:0C:D7:85:F8:7D:83"
+      ]
     }
   }
 ]

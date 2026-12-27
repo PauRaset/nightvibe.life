@@ -1,7 +1,8 @@
 // REVISAR POR ASESOR LEGAL ANTES DE PUBLICAR
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalLayout, type LegalSection } from "@/components/legal/LegalLayout";
-import { CONTACT_EMAIL, siteConfig } from "@/config/site";
+import { CONTACT_EMAIL, accountDeletionLink, siteConfig } from "@/config/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -138,6 +139,11 @@ const sections: LegalSection[] = [
           Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, supresión,
           oposición, limitación del tratamiento y portabilidad, y retirar tu consentimiento,
           escribiendo a {mail}.
+        </p>
+        <p>
+          Si tienes cuenta en la app, consulta{" "}
+          <Link href={accountDeletionLink.href}>cómo eliminar tu cuenta</Link> y qué pasa con tus
+          datos.
         </p>
         <p>
           Si consideras que no hemos tratado bien tus datos, puedes reclamar ante la Agencia

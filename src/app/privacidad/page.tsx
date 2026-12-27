@@ -170,7 +170,11 @@ const sections: LegalSection[] = [
         <p>
           Ven tu nombre, tu usuario y tu foto. Si tu perfil es público, también tus planes y tus
           fotos, según tus ajustes de privacidad. Si es privado, solo los ven tus seguidores
-          aprobados. Las fotos subidas a un evento las ven los asistentes de ese evento.
+          aprobados.
+        </p>
+        <p>
+          Las fotos aprobadas de un evento son públicas: pueden verlas otras personas, aunque no
+          asistan al evento.
         </p>
 
         <h3>Los clubs</h3>
@@ -211,6 +215,14 @@ const sections: LegalSection[] = [
           </li>
           <li>
             <strong>Google Maps</strong>: mapa de la app. Global.
+          </li>
+          <li>
+            <strong>Apple (iPhone) o Google (Android)</strong>: geocodificación del sistema, para
+            saber tu ciudad a partir de la ubicación, solo si das permiso. Global.
+          </li>
+          <li>
+            <strong>Google Fonts</strong>: la app descarga las tipografías y Google recibe tu
+            dirección IP. Global.
           </li>
           <li>
             <strong>Vercel</strong>: alojamiento de la web y del portal. EE. UU. y global.

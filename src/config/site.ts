@@ -47,9 +47,9 @@ export const siteConfig = {
   // válida.
   appScreensReviewed: false,
 
-  // Mientras sea false, las páginas legales llevan noindex, salen del sitemap y
-  // no se enlazan desde el footer. Siguen accesibles por URL directa porque el
-  // formulario de /locales enlaza a /privacidad para el consentimiento RGPD.
+  // Mientras sea false, aviso legal, términos y cookies llevan noindex, salen del
+  // sitemap y no se enlazan desde el footer (accesibles por URL directa).
+  // /privacidad y /eliminar-cuenta no dependen de esto: ver publicLegalLinks.
   // TODO: pasar a true cuando el asesor legal haya revisado los textos.
   legalPagesReady: false,
 } as const;
@@ -63,14 +63,15 @@ export const navLinks = [
 
 export const legalLinks = [
   { href: "/aviso-legal", label: "Aviso legal" },
-  { href: "/privacidad", label: "Privacidad" },
   { href: "/terminos", label: "Términos" },
   { href: "/cookies", label: "Cookies" },
 ] as const;
 
-// Página exigida por Google Play: siempre enlazada desde el footer y en el
-// sitemap, aunque legalPagesReady sea false.
+// Páginas exigidas por App Store y Google Play: siempre enlazadas desde el footer,
+// en el sitemap e indexables, aunque legalPagesReady sea false.
+export const privacyLink = { href: "/privacidad", label: "Privacidad" } as const;
 export const accountDeletionLink = { href: "/eliminar-cuenta", label: "Eliminar cuenta" } as const;
+export const publicLegalLinks = [privacyLink, accountDeletionLink] as const;
 
 /** true si el valor sigue siendo un placeholder "[TODO: ...]". */
 export function isPlaceholder(value: string): boolean {

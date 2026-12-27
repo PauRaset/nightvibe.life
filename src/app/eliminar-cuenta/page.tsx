@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/metadata";
 // (siempre indexable, en el footer y en el sitemap).
 export const metadata: Metadata = pageMetadata({
   title: "Eliminar tu cuenta",
-  description: `Cómo eliminar tu cuenta de ${siteConfig.name}, qué datos se borran y cuáles se conservan de forma anónima.`,
+  description: `Cómo eliminar tu cuenta de ${siteConfig.name}, qué datos se borran y cuáles se conservan seudonimizados.`,
   path: accountDeletionLink.href,
 });
 
@@ -48,7 +48,8 @@ const sections: LegalSection[] = [
     content: (
       <ul>
         <li>
-          Tu perfil: teléfono, nombre de usuario, nombre, biografía, foto de perfil y preferencias.
+          Tu perfil: teléfono, fecha de nacimiento, nombre de usuario, nombre, biografía, foto de
+          perfil, usuario de Instagram y preferencias.
         </li>
         <li>Tus seguidores, seguidos, solicitudes y bloqueos.</li>
         <li>Tus asistencias a eventos («Quién va»).</li>
@@ -61,13 +62,13 @@ const sections: LegalSection[] = [
   },
   {
     id: "que-se-conserva",
-    title: "Qué se conserva, de forma anónima",
+    title: "Qué se conserva, con los pedidos seudonimizados",
     content: (
       <ul>
         <li>
           Los pedidos de entradas: se eliminan tu nombre, email, teléfono e IP, y se conservan solo
-          los datos de la compra (evento, importe, fecha) sin vincularlos a ti, por obligaciones
-          contables y fiscales y para gestionar reembolsos.
+          los datos de la compra (evento, importe, fecha) con una referencia interna que no te
+          identifica, por obligaciones contables y fiscales y para gestionar reembolsos.
         </li>
         <li>
           Las entradas ya pagadas de eventos futuros siguen siendo válidas en la puerta con el QR que

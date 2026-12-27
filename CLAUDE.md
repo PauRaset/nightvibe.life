@@ -136,8 +136,10 @@ Fuente única de los hex: `src/styles/tokens.css`. **No inventes hex nuevos.**
   `APP_STORE_ID`, `APPLE_TEAM_ID`, `IOS_BUNDLE_ID`. Única excepción pública:
   `NEXT_PUBLIC_APP_STORE_URL` (botón "Descargar" de `/p/[slug]`; se fija en el build).
   Ver `.env.example`.
-- Páginas legales: mientras `siteConfig.legalPagesReady` sea false llevan noindex, no
-  salen en el sitemap ni en el footer. Llevan el comentario "REVISAR POR ASESOR LEGAL ANTES DE PUBLICAR"
+- Páginas legales: mientras `siteConfig.legalPagesReady` sea false, aviso legal, términos y
+  cookies llevan noindex y no salen en el sitemap ni en el footer. `/privacidad` y
+  `/eliminar-cuenta` (`publicLegalLinks`, exigidas por App Store y Google Play) son siempre
+  visibles e indexables. Todas llevan el comentario "REVISAR POR ASESOR LEGAL ANTES DE PUBLICAR"
   (nunca visible en la UI).
 
 ## Comandos

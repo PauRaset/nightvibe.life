@@ -174,7 +174,7 @@ const sections: LegalSection[] = [
         </p>
         <p>
           Las fotos aprobadas de un evento son públicas: pueden verlas otras personas, aunque no
-          asistan al evento.
+          asistan al evento y aunque tu perfil sea privado.
         </p>
 
         <h3>Los clubs</h3>
